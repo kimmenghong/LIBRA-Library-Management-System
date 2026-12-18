@@ -246,6 +246,13 @@ mixin AccountScreens on AppShell {
               'password': v[join ? 2 : 1],
             }) as J;
             if (!mounted) return;
+            if (join) {
+              api.token = null;
+              user = null;
+              open('login', {}, true);
+              message('Account created successfully. Please log in.');
+              return;
+            }
             api.token = s(a, 'token');
             user = a;
             open(staff ? 'staff' : 'home', {}, true);
