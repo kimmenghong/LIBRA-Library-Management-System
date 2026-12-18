@@ -9,6 +9,44 @@ import 'package:libra/api.dart';
 import 'package:libra/main.dart';
 
 void main() {
+  testWidgets('Registration signs in and opens the dashboard',
+      (t) async {
+    await t.binding.setSurfaceSize(const Size(430, 932));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    final requests = <String>[];
+    final api = Api(client: MockClient((r) async {
+      requests.add(r.url.path);
+      if (!r.url.path.contains('/auth/')) return http.Response('[]', 200);
+      return http.Response(
+          jsonEncode({
+            'token': 'test',
+            'role': 'STUDENT',
+            'name': 'New Reader',
+          }),
+          200);
+    }));
+    await t.pumpWidget(Libra(api: api));
+    final state = t.state<AppState>(find.byType(App));
+    state.open('join');
+    await t.pumpAndSettle();
+    var fields = find.byType(TextFormField);
+    for (final (i, value) in [
+      'New Reader',
+      'newreader@example.com',
+      'ReaderPass123!',
+      'ReaderPass123!',
+    ].indexed) {
+      await t.enterText(fields.at(i), value);
+    }
+    await t.ensureVisible(find.text('Sign Up').first);
+    await t.tap(find.text('Sign Up').first);
+    await t.pumpAndSettle();
+    expect(api.token, 'test');
+    expect(requests, contains('/api/auth/register'));
+    expect(requests, isNot(contains('/api/auth/login')));
+    expect(state.p, 'home');
+  });
+
   final book = <String, dynamic>{
     'id': 2,
     'title': 'Atomic Habits',

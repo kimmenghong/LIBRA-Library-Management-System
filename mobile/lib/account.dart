@@ -214,12 +214,15 @@ mixin AccountScreens on AppShell {
             size: 15),
         const Gap(27),
         _AccountForm(
+          key: ValueKey(join ? 'register-form' : 'login-form'),
           fields: [
             if (join)
               const _AccountField('Full Name', Icons.person_outline,
                   hint: 'Your full name'),
-            const _AccountField('Email', Icons.mail_outline,
-                hint: 'you@example.com', keyboard: TextInputType.emailAddress),
+            _AccountField('Email', Icons.mail_outline,
+                initial: join ? '' : s(row, 'email'),
+                hint: 'you@example.com',
+                keyboard: TextInputType.emailAddress),
             const _AccountField('Password', Icons.lock_outline,
                 hint: '••••••••', secret: true),
             if (join)
@@ -239,45 +242,20 @@ mixin AccountScreens on AppShell {
             if (join && (v[2].length < 10 || v[2] != v[3]))
               throw const ApiError(
                   'Use at least 10 characters and make sure both passwords match.');
+            final email = v[join ? 1 : 0].trim();
             final a = await api
                 .send('POST', join ? '/auth/register' : '/auth/login', {
               if (join) 'name': v[0].trim(),
-              'email': v[join ? 1 : 0].trim(),
+              'email': email,
               'password': v[join ? 2 : 1],
             }) as J;
             if (!mounted) return;
-            if (join) {
-              api.token = null;
-              user = null;
-              open('login', {}, true);
-              message('Account created successfully. Please log in.');
-              return;
-            }
             api.token = s(a, 'token');
             user = a;
             open(staff ? 'staff' : 'home', {}, true);
           }),
         ),
         if (!join) ...[
-          const Gap(18),
-          const CardBox(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Demo sign-in details',
-                    style: TextStyle(color: navy, fontWeight: FontWeight.w700)),
-                Gap(12),
-                SelectableText(
-                    'Librarian\nEmail: librarian@example.com\nPassword: librarian123',
-                    style: TextStyle(color: navy, fontSize: 14, height: 1.5)),
-                Gap(12),
-                SelectableText(
-                    'Student\nEmail: student@example.com\nPassword: student123',
-                    style: TextStyle(color: navy, fontSize: 14, height: 1.5)),
-              ],
-            ),
-            color: sand,
-          ),
           const Gap(27),
           const Row(children: [
             Expanded(child: Divider(color: line)),
@@ -1350,7 +1328,8 @@ class _AccountField {
 
 class _AccountForm extends StatefulWidget {
   const _AccountForm(
-      {required this.fields,
+      {super.key,
+      required this.fields,
       required this.button,
       required this.onSend,
       this.beforeButton,
