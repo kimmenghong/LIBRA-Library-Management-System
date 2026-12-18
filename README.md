@@ -402,18 +402,6 @@ Add screenshots showing:
 - Overdue loan monitoring.
 - Support request inbox.
 
-Example Markdown for adding screenshots:
-
-```markdown
-![Student Dashboard](docs/screenshots/student-dashboard.png)
-
-![Book Catalog](docs/screenshots/book-catalog.png)
-
-![Librarian Dashboard](docs/screenshots/librarian-dashboard.png)
-```
-
-Replace these example paths with the actual screenshot files in the repository.
-
 ## Technology Stack
 
 ### Frontend
