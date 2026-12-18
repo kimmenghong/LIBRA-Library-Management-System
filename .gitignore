@@ -1,0 +1,11 @@
+.env
+**/.dart_tool/
+**/build/
+**/target/
+**/.gradle/
+**/.idea/
+**/local.properties
+**/Generated.xcconfig
+**/flutter_export_environment.sh
+**/ephemeral/
+**/__pycache__/

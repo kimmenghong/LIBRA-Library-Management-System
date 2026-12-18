@@ -1,0 +1,60 @@
+CREATE TABLE IF NOT EXISTS accounts (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(100) NOT NULL, email VARCHAR(254) NOT NULL UNIQUE,
+ password_hash VARCHAR(100) NOT NULL, role VARCHAR(20) NOT NULL,
+ phone VARCHAR(40) NOT NULL DEFAULT '', birth_date DATE, gender VARCHAR(32) NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS sessions (
+ token_hash CHAR(64) PRIMARY KEY, account_id BIGINT NOT NULL, expires_at TIMESTAMP NOT NULL,
+ FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS books (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, title VARCHAR(160) NOT NULL, author VARCHAR(120) NOT NULL,
+ category VARCHAR(80) NOT NULL, description VARCHAR(2000) NOT NULL, isbn VARCHAR(32) NOT NULL UNIQUE,
+ publisher VARCHAR(120) NOT NULL DEFAULT '', location VARCHAR(120) NOT NULL DEFAULT 'Main library · Counter 1',
+ cover_color VARCHAR(7) NOT NULL, total_copies INT NOT NULL, available_copies INT NOT NULL, archived BOOLEAN NOT NULL DEFAULT FALSE,
+ CHECK (total_copies >= 0 AND available_copies >= 0 AND available_copies <= total_copies)
+);
+CREATE TABLE IF NOT EXISTS loans (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, account_id BIGINT NOT NULL, book_id BIGINT NOT NULL,
+ status VARCHAR(24) NOT NULL, due_date DATE, checkout_date DATE, return_date DATE,
+ duration_days INT NOT NULL DEFAULT 7, note VARCHAR(500) NOT NULL DEFAULT '', created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (account_id) REFERENCES accounts(id), FOREIGN KEY (book_id) REFERENCES books(id),
+ INDEX idx_loan (book_id, status), INDEX idx_account_loan (account_id, status)
+);
+CREATE TABLE IF NOT EXISTS reviews (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, account_id BIGINT NOT NULL, book_id BIGINT NOT NULL,
+ title VARCHAR(150) NOT NULL DEFAULT '', rating INT NOT NULL, comment VARCHAR(1000) NOT NULL,
+ spoiler BOOLEAN NOT NULL DEFAULT FALSE, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (account_id) REFERENCES accounts(id), FOREIGN KEY (book_id) REFERENCES books(id),
+ UNIQUE (account_id, book_id), CHECK (rating BETWEEN 1 AND 5)
+);
+CREATE TABLE IF NOT EXISTS events (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, title VARCHAR(160) NOT NULL, description VARCHAR(1000) NOT NULL,
+ event_date DATE NOT NULL, location VARCHAR(120) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS notifications (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, account_id BIGINT NOT NULL, title VARCHAR(130) NOT NULL,
+ message VARCHAR(500) NOT NULL, is_read BOOLEAN NOT NULL DEFAULT FALSE, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (account_id) REFERENCES accounts(id)
+);
+CREATE TABLE IF NOT EXISTS saved_books (
+ account_id BIGINT NOT NULL, book_id BIGINT NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY (account_id,book_id), FOREIGN KEY (account_id) REFERENCES accounts(id),
+ FOREIGN KEY (book_id) REFERENCES books(id)
+);
+CREATE TABLE IF NOT EXISTS event_registrations (
+ account_id BIGINT NOT NULL, event_id BIGINT NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY (account_id,event_id), FOREIGN KEY (account_id) REFERENCES accounts(id),
+ FOREIGN KEY (event_id) REFERENCES events(id)
+);
+CREATE TABLE IF NOT EXISTS support_tickets (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, account_id BIGINT NOT NULL, subject VARCHAR(130) NOT NULL, 
+ message VARCHAR(3000) NOT NULL, status VARCHAR(20) NOT NULL DEFAULT 'OPEN', created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (account_id) REFERENCES accounts(id)
+);
+
+CREATE TABLE IF NOT EXISTS profile_photos (
+ account_id BIGINT PRIMARY KEY, media_type VARCHAR(20) NOT NULL, image_bytes MEDIUMBLOB NOT NULL,
+ FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE,
+ CHECK (media_type IN ('image/jpeg','image/png') AND OCTET_LENGTH(image_bytes) BETWEEN 1 AND 1048576)
+);

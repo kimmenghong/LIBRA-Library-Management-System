@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name":"LIBRA · Flutter (selected device)","type":"dart","request":"launch","cwd":"${workspaceFolder}/mobile","program":"lib/main.dart"},
+    {"name":"LIBRA · Flutter Web (Chrome)","type":"dart","request":"launch","cwd":"${workspaceFolder}/mobile","program":"lib/main.dart","deviceId":"chrome","toolArgs":["--web-hostname","localhost","--web-port","5173"]}
+  ]
+}

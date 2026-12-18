@@ -1,0 +1,25 @@
+INSERT IGNORE INTO books (id,title,author,category,description,isbn,cover_color,total_copies,available_copies) VALUES
+ (1,'The Alchemist','Paulo Coelho','Fiction','A young shepherd travels across the desert in search of a treasure.','9780062315007','#BD5C43',4,4),
+ (2,'Atomic Habits','James Clear','Self Development','A practical guide to making good habits easier to keep.','9780735211292','#D1A860',6,6),
+ (3,'The Design of Everyday Things','Don Norman','Design','An introduction to designing products people can understand and use.','9780465050659','#656AAC',3,3),
+ (4,'Clean Code','Robert C. Martin','Technology','A collection of principles and examples for readable software.','9780132350884','#335B83',3,3),
+ (5,'The Little Prince','Antoine de Saint-Exupéry','Fiction','A pilot in the desert meets a young traveler from another planet.','9780156012195','#349C94',5,5),
+ (6,'Deep Work','Cal Newport','Self Development','How to protect time for focused work in a distracting world.','9781455586691','#537578',2,2),
+ (7,'A Brief History of Time','Stephen Hawking','Science','An accessible look at space, time, and the origins of the universe.','9780553380163','#645294',2,2),
+ (8,'Introduction to Algorithms','Thomas H. Cormen et al.','Technology','A reference for fundamental algorithms, proofs, and data structures.','9780262046305','#52653B',0,0),
+ (9,'The Art of War','Sun Tzu','History','A short classic of strategy and decision-making.','9781590302255','#6B4B40',3,3),
+ (10,'The Psychology of Money','Morgan Housel','Finance','Short stories about how people make decisions about money.','9780857197689','#577775',0,0),
+ (11,'Designing Data-Intensive Applications','Martin Kleppmann','Technology','Trade-offs in building reliable and scalable systems.','9781449373320','#8B5666',2,2),
+ (12,'Quiet','Susan Cain','Self Development','A look at introversion and the value of different working styles.','9780307352156','#77638C',2,2),
+ (13,'The Pragmatic Programmer','David Thomas and Andrew Hunt','Technology','Practical approaches to writing and maintaining software.','9780135957059','#3B6B63',4,4),
+ (14,'Thinking, Fast & Slow','Daniel Kahneman','Science','An exploration of two modes of thinking and judgment.','9780374533557','#746997',4,4),
+ (15,'Start with Why','Simon Sinek','Self Development','How a clear purpose helps people lead and communicate.','9781591846444','#B25340',3,3),
+ (16,'Database System Concepts','Abraham Silberschatz et al.','Technology','Key concepts in relational databases, SQL, and transactions.','9780078022159','#3B5D89',4,4),
+ (17,'The Midnight Library','Matt Haig','Fiction','A library between life and death opens doors to the lives Nora Seed might have lived.','9780525559474','#283F65',4,4),
+ (18,'The Nightingale','Kristin Hannah','Fiction','Two sisters in occupied France navigate danger, separation, and resistance.','9780312577223','#8A5C56',3,3),
+ (19,'The Song of Achilles','Madeline Miller','Fiction','A retelling of the Trojan War through the friendship of Patroclus and Achilles.','9780062060624','#5E7A7D',3,3),
+ (20,'The Power','Naomi Alderman','Fiction','A speculative novel about a new ability that changes who holds power.','9780316547611','#A04B58',2,2);
+INSERT IGNORE INTO events (id,title,description,event_date,location) VALUES
+ (1,'Reading Festival','Celebrate books and discover fresh titles alongside fellow readers.',DATE_ADD(CURRENT_DATE,INTERVAL 28 DAY),'Library Main Hall'),
+ (2,'Digital Library Workshop','Try practical ways to search the catalog and access digital library resources.',DATE_ADD(CURRENT_DATE,INTERVAL 35 DAY),'Digital Learning Lab'),
+ (3,'Book Club Meetup','Meet other readers, discuss a recent favorite and share a recommendation.',DATE_ADD(CURRENT_DATE,INTERVAL 42 DAY),'Library Reading Room');

@@ -1,0 +1,33 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: libra
+      MYSQL_USER: libra_app
+      MYSQL_PASSWORD: ${LIBRA_DB_PASSWORD:?Set LIBRA_DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${LIBRA_DB_ROOT_PASSWORD:?Set LIBRA_DB_ROOT_PASSWORD in .env}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" -e "SELECT 1" >/dev/null 2>&1'
+      interval: 4s
+      timeout: 4s
+      retries: 30
+    ports: ["127.0.0.1:3307:3306"]
+    volumes: ["libra_data:/var/lib/mysql"]
+  api:
+    build: ./backend
+    environment:
+      LIBRA_BIND: 0.0.0.0
+      LIBRA_DB_URL: jdbc:mysql://mysql:3306/libra?connectionTimeZone=UTC
+      LIBRA_DB_USER: libra_app
+      LIBRA_DB_PASSWORD: ${LIBRA_DB_PASSWORD:?Set LIBRA_DB_PASSWORD in .env}
+      LIBRA_STUDENT_PASSWORD: ${LIBRA_STUDENT_PASSWORD:?Set LIBRA_STUDENT_PASSWORD in .env}
+      LIBRA_LIBRARIAN_PASSWORD: ${LIBRA_LIBRARIAN_PASSWORD:?Set LIBRA_LIBRARIAN_PASSWORD in .env}
+      LIBRA_WEB_ORIGIN: http://localhost:5173
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports: ["127.0.0.1:8080:8080"]
+volumes:
+  libra_data:

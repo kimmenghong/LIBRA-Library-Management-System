@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "22999105615",
+    "project_id": "libra-library-system",
+    "storage_bucket": "libra-library-system.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:22999105615:android:cdda9e76a81beb13466a3a",
+        "android_client_info": {
+          "package_name": "org.libra.libra"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA23xDNGPeD83XsFxzS_i0melxtoQw3b04"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

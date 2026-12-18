@@ -1,0 +1,7 @@
+{
+  "version":"2.0.0",
+  "tasks":[
+    {"label":"LIBRA: Start database and API","type":"process","command":"docker","args":["compose","up","--build","-d"],"options":{"cwd":"${workspaceFolder}"},"problemMatcher":[]},
+    {"label":"LIBRA: Flutter tests","type":"process","command":"flutter","args":["test"],"options":{"cwd":"${workspaceFolder}/mobile"},"problemMatcher":[]}
+  ]
+}
